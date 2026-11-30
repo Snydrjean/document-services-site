@@ -1,0 +1,135 @@
+<!-- ===== HOME: HEADLINE AND PRICE SHEET ===== -->
+<div class="band">
+  <div class="wrap">
+    <div class="hero">
+      <div class="hero-text">
+        <p class="label">Apostille{{andTranslation}} service in {{cityState}}</p>
+        <h1>{{#if headline}}{{headline}}{{else}}FBI background check apostille{{andTranslation}}, handled for you{{/if}}</h1>
+        <p class="lede">{{#if subheadline}}{{subheadline}}{{else}}Moving, working, studying or adopting abroad? {{businessName}} checks your FBI report, gets it filed with the U.S. Department of State{{translatesClause}} and keeps you updated until it's in your hands.{{/if}}</p>
+        <div class="cta-row">
+          <a class="btn" href="{{orderHref}}">Start My Order</a>
+          {{#if phone}}<a class="btn btn-quiet" href="{{phoneHref}}">Call {{phone}}</a>{{/if}}
+        </div>
+        <p class="fine">A private business serving {{serviceArea}}. Not a government agency or a law firm.</p>
+      </div>
+
+      <aside class="sheet" aria-labelledby="est-title" data-estimate data-first="{{priceFirstNumber}}" data-additional="{{priceAdditionalNumber}}" data-translation-price="{{priceTranslationNumber}}">
+        <p class="label" id="est-title">Price estimate</p>
+        <div class="qty">
+          <span id="qty-label">How many FBI reports?</span>
+          <div class="stepper" role="group" aria-labelledby="qty-label">
+            <button type="button" id="qty-minus" aria-label="One fewer report">&minus;</button>
+            <output id="qty-value" aria-live="polite">1</output>
+            <button type="button" id="qty-plus" aria-label="One more report">+</button>
+          </div>
+        </div>
+        {{#if showTranslation}}<label class="addon"><input type="checkbox" id="est-translate"> Add translation</label>{{/if}}
+        <dl class="lines">
+          <div><dt>First document</dt><dd>{{priceFirst}}</dd></div>
+          <div><dt><span id="add-count">0</span> additional at {{priceAdditional}} each</dt><dd id="line-additional">$0</dd></div>
+          {{#if showTranslation}}<div id="row-translation" hidden><dt>Translation</dt><dd id="line-translation">Quoted</dd></div>{{/if}}
+          <div class="total"><dt>Total</dt><dd id="line-total">{{priceFirst}}</dd></div>
+        </dl>
+        {{#if showTranslation}}<p class="fine" id="est-note" hidden>Plus translation, priced when you order it.</p>{{/if}}
+        <p class="fine">Shipping is extra and depends on the option you pick when you order.</p>
+        {{#if priceNote}}<p class="fine">{{priceNote}}</p>{{/if}}
+        <a class="btn" href="{{orderHref}}">Start My Order</a>
+      </aside>
+    </div>
+  </div>
+</div>
+
+<!-- ===== HOME: WHAT WE DO ===== -->
+<section>
+  <div class="wrap">
+    <h2>What we do</h2>
+    <div class="cards{{#if showTranslation}}{{else}} two{{/if}}">
+      <div class="card">
+        <h3>FBI background check apostille</h3>
+        <p>We check your Identity History Summary and get it apostilled by the U.S. Department of State, the only office that can do it.</p>
+        <a class="more" href="/fbi-apostille/">About the apostille service</a>
+      </div>
+      {{#if showTranslation}}<div class="card">
+        <h3>Translation</h3>
+        <p>Many countries want your report and apostille in their official language. We handle the translation with the same order.</p>
+        <a class="more" href="/translation/">About translation</a>
+      </div>{{/if}}
+      <div class="card">
+        <h3>Shipping both ways</h3>
+        <p>Choose how your report gets to us and how the finished apostille comes back, with tracking and updates.</p>
+        <a class="more" href="/how-it-works/">See how it works</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== HOME: WHO NEEDS THIS ===== -->
+<section class="tinted">
+  <div class="wrap split">
+    <div class="stack">
+      <h2>What an apostille is, and who needs one</h2>
+      <p class="prose">An apostille is a certificate from the U.S. government that makes your FBI background check valid in another country. The FBI is a federal agency, so only the U.S. Department of State can issue it. A state office or a notary stamp won't work.</p>
+      <p><a href="/countries/">Check what your destination country needs</a></p>
+    </div>
+    <ul class="plain-list" aria-label="Common reasons people need one">
+      <li>Applying for a visa or residency abroad</li>
+      <li>Teaching or working overseas</li>
+      <li>Claiming dual citizenship</li>
+      <li>Adopting internationally</li>
+      <li>Studying abroad</li>
+      <li>Getting married in another country</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== HOME: HOW IT WORKS ===== -->
+<section>
+  <div class="wrap">
+    <h2>How it works</h2>
+    <ol class="steps">
+      <li><span class="num">STEP 01</span><h3>Order and send your FBI report</h3><p>Order online and send the Identity History Summary the FBI gave you. It's checked before anything is filed.</p></li>
+      <li><span class="num">STEP 02</span><h3>We get it filed</h3><p>Your report goes to the U.S. Department of State in Washington, DC, the only office that can apostille it.</p></li>
+      <li><span class="num">STEP 03</span><h3>It ships back to you</h3><p>You choose how it's shipped when you order, and you get updates and tracking along the way.</p></li>
+    </ol>
+  </div>
+</section>
+
+{{#if photoFile}}<!-- ===== HOME: WHO YOU'LL WORK WITH (shows when you upload a photo) ===== -->
+<section class="tinted">
+  <div class="wrap meet">
+    <img class="portrait" src="/assets/{{photoFile}}" alt="{{#if ownerName}}{{ownerName}} of {{businessName}}{{else}}{{businessName}}{{/if}}" loading="lazy">
+    <div class="stack">
+      <h2>{{#if ownerName}}You'll work with {{ownerName}}{{else}}Who you'll work with{{/if}}</h2>
+      <p class="prose">{{businessName}} is a local business in {{cityState}}. When you call or email, you reach a person who knows your order.</p>
+      <p><a href="/about/">More about us</a></p>
+    </div>
+  </div>
+</section>{{/if}}
+
+{{#if hasReviews}}<!-- ===== HOME: REVIEWS (from site.config.json) ===== -->
+<section class="tinted">
+  <div class="wrap">
+    <h2>What customers say</h2>
+    <div class="quotes">{{{reviewsHtml}}}</div>
+  </div>
+</section>{{/if}}
+
+<!-- ===== HOME: TOP QUESTIONS ===== -->
+<section{{#if hasReviews}}{{else}} class="tinted"{{/if}}>
+  <div class="wrap">
+    <h2>Questions people ask</h2>
+    {{{faqTop}}}
+    <p style="margin-top:28px"><a href="/faq/">See all questions and answers</a></p>
+  </div>
+</section>
+
+<!-- ===== HOME: CLOSING ===== -->
+<section class="closing">
+  <div class="wrap">
+    <div class="stack">
+      <h2>Ready when you are</h2>
+      <p>{{#if hasOrderLink}}Ordering takes a few minutes. You'll give your details, send your report and pick your shipping in one place.{{else}}Tell us which country your report is for and how many people need one. We reply {{replyTime}}.{{/if}}</p>
+    </div>
+    <a class="btn" href="{{orderHref}}">Start My Order</a>
+  </div>
+</section>

@@ -1,0 +1,57 @@
+<!-- ===== PAGE HEADING ===== -->
+<div class="band">
+  <div class="wrap page-head">
+    <p class="crumbs"><a href="/">Home</a> / {{crumb}}</p>
+    <h1>How it works</h1>
+    <p class="lede">Three steps, and you can do the first one from your couch.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap">
+    <ol class="steps">
+      <li><span class="num">STEP 01</span><h3>Order and send your FBI report</h3><p>Order online and send the Identity History Summary the FBI gave you. It's checked before anything is filed, so problems are caught early.</p></li>
+      <li><span class="num">STEP 02</span><h3>We get it filed</h3><p>Your report goes to the U.S. Department of State in Washington, DC, the only office that can apostille a federal document.</p></li>
+      <li><span class="num">STEP 03</span><h3>It ships back to you</h3><p>The apostille is attached to your report and shipped by the option you chose, with tracking. Keep the pages together when it arrives.</p></li>
+    </ol>
+  </div>
+</section>
+
+<section class="tinted">
+  <div class="wrap split">
+    <div class="stack">
+      <h2>What you'll need</h2>
+      <p class="prose">Have these ready and ordering takes a few minutes.</p>
+    </div>
+    <ul class="checks">
+      <li>Your FBI Identity History Summary, complete and unaltered.</li>
+      <li>The country it's going to.</li>
+      <li>The name exactly as it appears on the report.</li>
+      <li>Where you want it shipped when it's done.</li>
+    </ul>
+  </div>
+</section>
+
+<section>
+  <div class="wrap split">
+    <div class="stack">
+      <h2>How long it takes</h2>
+      <p class="prose">{{#if turnaround}}{{turnaround}}{{else}}Timing depends on the U.S. Department of State, so ask us for the current estimate.{{/if}} It's an estimate, not a guarantee, so order as early as you can.</p>
+    </div>
+    <div class="stack">
+      <h2>Shipping</h2>
+      <p class="prose">You choose when you order: how your report gets to us and how the finished apostille comes back to you. Shipping costs depend on the option you pick.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ===== CLOSING ===== -->
+<section class="closing">
+  <div class="wrap">
+    <div class="stack">
+      <h2>Ready when you are</h2>
+      <p>{{#if hasOrderLink}}Ordering takes a few minutes. You'll give your details, send your report and pick your shipping in one place.{{else}}Tell us which country your report is for and how many people need one. We reply {{replyTime}}.{{/if}}</p>
+    </div>
+    <a class="btn" href="{{orderHref}}">Start My Order</a>
+  </div>
+</section>

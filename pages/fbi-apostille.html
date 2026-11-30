@@ -1,0 +1,82 @@
+<!-- ===== PAGE HEADING ===== -->
+<div class="band">
+  <div class="wrap page-head">
+    <p class="crumbs"><a href="/">Home</a> / {{crumb}}</p>
+    <h1>FBI background check apostille in {{cityState}}</h1>
+    <p class="lede">{{businessName}} checks your FBI Identity History Summary, gets it apostilled by the U.S. Department of State and ships it back to you. {{priceFirst}} for the first document.</p>
+  </div>
+</div>
+
+<!-- ===== WHAT IT IS ===== -->
+<section>
+  <div class="wrap split">
+    <div class="stack">
+      <h2>What you're getting</h2>
+      <p class="prose">Your FBI background check is officially called an Identity History Summary. To use it in another country, that country needs proof it's a real U.S. federal document. The apostille is that proof: a certificate attached to your report by the U.S. Department of State.</p>
+      <p class="prose">Because the FBI is a federal agency, a state Secretary of State can't apostille its reports, and a notary stamp doesn't replace one. This is the most common mistake people make before they find us.</p>
+    </div>
+    <ul class="plain-list" aria-label="What's included">
+      <li>A check of your report before anything is filed</li>
+      <li>Filing with the U.S. Department of State</li>
+      <li>Updates when it's filed and when it ships</li>
+      <li>Return shipping with tracking, by the option you choose</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== CHECKLIST ===== -->
+<section class="tinted">
+  <div class="wrap split">
+    <div class="stack">
+      <h2>Before you order, check your report</h2>
+      <p class="prose">These five checks catch almost every problem. If you're not sure about one, contact us and we'll look with you.</p>
+      <p class="prose">How recent the report has to be is up to whoever asked you for it. Many want a recent one, so confirm with them first.</p>
+    </div>
+    <ul class="checks">
+      <li>It says Identity History Summary and comes from the FBI, not a state or local police department.</li>
+      <li>It's the complete report, every page.</li>
+      <li>It has not been notarized, written on or changed.</li>
+      <li>The name matches your passport.</li>
+      <li>You know which country it's going to.</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== PRICE ===== -->
+<section>
+  <div class="wrap split">
+    <div class="stack">
+      <h2>What it costs</h2>
+      <p class="prose">{{priceFirst}} for the first document and {{priceAdditional}} for each additional document in the same order. {{priceNote}}</p>
+      <p><a href="/pricing/">See full pricing</a></p>
+    </div>
+    <div class="stack">
+      <h2>How long it takes</h2>
+      <p class="prose">{{#if turnaround}}{{turnaround}}{{else}}Timing depends on the U.S. Department of State, so ask us for the current estimate.{{/if}} It's an estimate, not a guarantee.</p>
+    </div>
+  </div>
+</section>
+
+{{#if noReportText}}<!-- ===== NO REPORT YET ===== -->
+<section class="tinted">
+  <div class="wrap">
+    <div class="callout">
+      <div class="stack">
+        <h2>Don't have your FBI report yet?</h2>
+        <p>The report comes first, and it starts with fingerprints. {{noReportText}}</p>
+      </div>
+      <a class="btn" href="/contact/">Ask Us About It</a>
+    </div>
+  </div>
+</section>{{/if}}
+
+<!-- ===== CLOSING ===== -->
+<section class="closing">
+  <div class="wrap">
+    <div class="stack">
+      <h2>Ready when you are</h2>
+      <p>{{#if hasOrderLink}}Ordering takes a few minutes. You'll give your details, send your report and pick your shipping in one place.{{else}}Tell us which country your report is for and how many people need one. We reply {{replyTime}}.{{/if}}</p>
+    </div>
+    <a class="btn" href="{{orderHref}}">Start My Order</a>
+  </div>
+</section>

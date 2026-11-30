@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{pageTitle}}</title>
+<meta name="description" content="{{pageDescription}}">
+{{#if canonical}}<link rel="canonical" href="{{canonical}}">
+<meta property="og:url" content="{{canonical}}">{{else}}<meta name="robots" content="noindex">{{/if}}
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="{{businessName}}">
+<meta property="og:title" content="{{pageTitle}}">
+<meta property="og:description" content="{{pageDescription}}">
+{{#if shareImageUrl}}<meta property="og:image" content="{{shareImageUrl}}">
+<meta name="twitter:card" content="summary_large_image">{{/if}}
+{{#if googleSiteVerification}}<meta name="google-site-verification" content="{{googleSiteVerification}}">{{/if}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="{{fontsUrl}}" rel="stylesheet">
+<link rel="icon" href="/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/assets/styles.css">
+<style>:root { --ink: {{dark}}; --accent: {{accent}}; --accent-dark: {{accentDark}}; --accent-wash: {{accentWash}}; --display: "{{fontDisplay}}", Georgia, Arial, sans-serif; --body: "{{fontBody}}", system-ui, -apple-system, "Segoe UI", sans-serif; }</style>
+{{#if structuredData}}<script type="application/ld+json">{{{structuredData}}}</script>{{/if}}
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+
+<!-- ===== SITE HEADER (same on every page) ===== -->
+<header class="band">
+  <div class="wrap">
+    <div class="topbar">
+      <a class="brand" href="/">{{#if logoFile}}<img class="logo" src="/assets/{{logoFile}}" alt="{{businessName}}">{{else}}{{businessName}}{{/if}}</a>
+      <nav class="nav" aria-label="Main">
+        {{{navLinks}}}
+        <a class="btn" href="{{orderHref}}">Start My Order</a>
+      </nav>
+      <details class="menu">
+        <summary>Menu</summary>
+        <nav class="menu-list" aria-label="Main">
+          <a href="/"{{#if isHome}} aria-current="page"{{/if}}>Home</a>
+          {{{navLinks}}}
+        </nav>
+      </details>
+    </div>
+  </div>
+</header>
+
+<main id="main">
+{{{content}}}
+</main>
+
+<!-- ===== SITE FOOTER (same on every page) ===== -->
+<footer>
+  <div class="wrap">
+    <div class="foot">
+      <div class="stack">
+        <span class="brand">{{businessName}}</span>
+        <p>FBI background check apostilles{{andTranslation}} for {{serviceArea}}.</p>
+      </div>
+      <ul class="links">
+        <li><a href="/">Home</a></li>
+        <li><a href="/fbi-apostille/">FBI Apostille</a></li>
+        {{#if showTranslation}}<li><a href="/translation/">Translation</a></li>{{/if}}
+        <li><a href="/pricing/">Pricing</a></li>
+        <li><a href="/how-it-works/">How It Works</a></li>
+      </ul>
+      <ul class="links">
+        <li><a href="/countries/">Countries</a></li>
+        <li><a href="/faq/">FAQ</a></li>
+        <li><a href="/about/">About</a></li>
+        <li><a href="/contact/">Contact</a></li>
+      </ul>
+      <ul>
+        {{#if phone}}<li><a href="{{phoneHref}}">{{phone}}</a></li>{{/if}}
+        {{#if email}}<li><a href="mailto:{{email}}">{{email}}</a></li>{{/if}}
+        {{#if hours}}<li>{{hours}}</li>{{/if}}
+        {{#if googleBusinessLink}}<li><a href="{{googleBusinessLink}}">Find us on Google</a></li>{{/if}}
+      </ul>
+    </div>
+    <p class="legal">{{businessName}} is a private business. We are not a government agency or a law firm, and we do not give legal or immigration advice. Turnaround times are estimates. Whether a document is accepted is decided by the authority that asked you for it. {{{legalLinks}}} &middot; &copy; {{year}}</p>
+  </div>
+</footer>
+
+<!-- ===== PHONE BAR (shows on phones only) ===== -->
+<div class="dock">
+  {{#if phone}}<a class="btn btn-quiet" href="{{phoneHref}}">Call</a>{{/if}}
+  <a class="btn" href="{{orderHref}}">Start My Order</a>
+</div>
+<script src="/assets/site.js" defer></script>
+</body>
+</html>

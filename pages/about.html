@@ -1,0 +1,44 @@
+<!-- ===== PAGE HEADING ===== -->
+<div class="band">
+  <div class="wrap page-head">
+    <p class="crumbs"><a href="/">Home</a> / {{crumb}}</p>
+    <h1>About {{businessName}}</h1>
+    <p class="lede">A private document service in {{cityState}}, serving {{serviceArea}}.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap split">
+    <div class="stack reading">
+      <h2 style="margin-top:0">{{#if ownerName}}Hi, I'm {{ownerName}}{{else}}Who we are{{/if}}</h2>
+      {{#if aboutHtml}}{{{aboutHtml}}}{{else}}<p>{{businessName}} helps people in {{serviceArea}} get their FBI background checks ready for use abroad. We handle the checking, the filing and the shipping, and we keep you updated the whole way.</p>
+      <p>Paperwork for another country is stressful, and most people only do it once. Our job is to make sure it's done right the first time.</p>{{/if}}
+    </div>
+    <div class="stack">
+      {{#if photoFile}}<img class="portrait" src="/assets/{{photoFile}}" alt="{{#if ownerName}}{{ownerName}} of {{businessName}}{{else}}{{businessName}}{{/if}}">{{/if}}
+      {{#if hasCredentials}}<ul class="checks">{{{credentialsHtml}}}</ul>{{else}}<ul class="plain-list">
+        <li>Based in {{cityState}}</li>
+        <li>Serving {{serviceArea}}</li>
+        <li>Replies {{replyTime}}</li>
+      </ul>{{/if}}
+    </div>
+  </div>
+</section>
+
+{{#if hasReviews}}<section class="tinted">
+  <div class="wrap">
+    <h2>What customers say</h2>
+    <div class="quotes">{{{reviewsHtml}}}</div>
+  </div>
+</section>{{/if}}
+
+<!-- ===== CLOSING ===== -->
+<section class="closing">
+  <div class="wrap">
+    <div class="stack">
+      <h2>Ready when you are</h2>
+      <p>{{#if hasOrderLink}}Ordering takes a few minutes. You'll give your details, send your report and pick your shipping in one place.{{else}}Tell us which country your report is for and how many people need one. We reply {{replyTime}}.{{/if}}</p>
+    </div>
+    <a class="btn" href="{{orderHref}}">Start My Order</a>
+  </div>
+</section>

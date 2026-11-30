@@ -1,0 +1,73 @@
+<!-- ===== PAGE HEADING ===== -->
+<div class="band">
+  <div class="wrap page-head">
+    <p class="crumbs"><a href="/">Home</a> / {{crumb}}</p>
+    <h1>Pricing</h1>
+    <p class="lede">Clear prices, no quote needed for the apostille. {{priceFirst}} for the first document, {{priceAdditional}} for each additional one.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap split">
+    <div class="stack">
+      <h2>What you pay</h2>
+      <table class="price-table">
+        <thead><tr><th>Service</th><th>Price</th></tr></thead>
+        <tbody>
+          <tr><td>FBI background check apostille, first document</td><td>{{priceFirst}}</td></tr>
+          <tr><td>Each additional document in the same order</td><td>{{priceAdditional}}</td></tr>
+          {{#if showTranslation}}<tr><td>Translation of your report and apostille</td><td>{{#if hasTranslationPrice}}{{priceTranslation}}{{else}}Quoted{{/if}}</td></tr>{{/if}}
+          <tr><td>Shipping</td><td>Chosen at order</td></tr>
+        </tbody>
+      </table>
+      {{#if priceNote}}<p class="fine">{{priceNote}}</p>{{/if}}
+    </div>
+
+    <aside class="sheet" style="box-shadow:none;border:2px solid var(--ink)" aria-labelledby="est-title" data-estimate data-first="{{priceFirstNumber}}" data-additional="{{priceAdditionalNumber}}" data-translation-price="{{priceTranslationNumber}}">
+      <p class="label" id="est-title">Price estimate</p>
+      <div class="qty">
+        <span id="qty-label">How many FBI reports?</span>
+        <div class="stepper" role="group" aria-labelledby="qty-label">
+          <button type="button" id="qty-minus" aria-label="One fewer report">&minus;</button>
+          <output id="qty-value" aria-live="polite">1</output>
+          <button type="button" id="qty-plus" aria-label="One more report">+</button>
+        </div>
+      </div>
+      {{#if showTranslation}}<label class="addon"><input type="checkbox" id="est-translate"> Add translation</label>{{/if}}
+      <dl class="lines">
+        <div><dt>First document</dt><dd>{{priceFirst}}</dd></div>
+        <div><dt><span id="add-count">0</span> additional at {{priceAdditional}} each</dt><dd id="line-additional">$0</dd></div>
+        {{#if showTranslation}}<div id="row-translation" hidden><dt>Translation</dt><dd id="line-translation">Quoted</dd></div>{{/if}}
+        <div class="total"><dt>Total</dt><dd id="line-total">{{priceFirst}}</dd></div>
+      </dl>
+      {{#if showTranslation}}<p class="fine" id="est-note" hidden>Plus translation, priced when you order it.</p>{{/if}}
+      <p class="fine">Shipping is extra and depends on the option you pick when you order.</p>
+      <a class="btn" href="{{orderHref}}">Start My Order</a>
+    </aside>
+  </div>
+</section>
+
+<section class="tinted">
+  <div class="wrap split">
+    <div class="stack">
+      <h2>What counts as a document</h2>
+      <p class="prose">One person's FBI report going to one country is one document. A family of four needs four. If one person's report is going to two countries, that's two.</p>
+    </div>
+    <ul class="plain-list" aria-label="Included in the price">
+      <li>A check of your report before filing</li>
+      <li>Filing with the U.S. Department of State</li>
+      <li>Updates along the way</li>
+    </ul>
+  </div>
+</section>
+
+<!-- ===== CLOSING ===== -->
+<section class="closing">
+  <div class="wrap">
+    <div class="stack">
+      <h2>Ready when you are</h2>
+      <p>{{#if hasOrderLink}}Ordering takes a few minutes. You'll give your details, send your report and pick your shipping in one place.{{else}}Tell us which country your report is for and how many people need one. We reply {{replyTime}}.{{/if}}</p>
+    </div>
+    <a class="btn" href="{{orderHref}}">Start My Order</a>
+  </div>
+</section>

@@ -1,0 +1,321 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Website Setup Wizard</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wght@800&family=Fraunces:wght@800&family=Poppins:wght@800&family=Playfair+Display:wght@800&display=swap" rel="stylesheet">
+<style>
+:root { --ink: #101d33; --accent: #0a7d55; --paper: #fff; --wash: #f1f4f9; --soft: #4b5870; --rule: #d4dbe7; color-scheme: light; }
+* { box-sizing: border-box; }
+body { margin: 0; font: 1.0625rem/1.5 system-ui, -apple-system, "Segoe UI", sans-serif; color: var(--ink); background: var(--wash); }
+.wrap { max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+header { background: var(--ink); color: #fff; padding: 28px 0; }
+h1 { margin: 0; font-size: clamp(1.6rem, 5vw, 2.2rem); line-height: 1.1; }
+header p { margin: 8px 0 0; color: #bcc7da; max-width: 40em; }
+.grid { display: grid; gap: 24px; padding: 24px 20px 60px; }
+fieldset { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 20px; margin: 0 0 20px; display: grid; gap: 16px; min-width: 0; }
+legend { font-weight: 700; padding: 0 8px; }
+label { display: grid; gap: 6px; font-weight: 600; font-size: 0.98rem; }
+label small { font-weight: 400; color: var(--soft); }
+input[type=text], input[type=email], input[type=tel], input[type=url], input[type=number], textarea {
+  width: 100%; min-height: 48px; padding: 10px 12px; font: inherit; color: var(--ink);
+  border: 1.5px solid var(--rule); border-radius: 6px; background: #fff; }
+textarea { min-height: 110px; resize: vertical; }
+input:focus-visible, textarea:focus-visible, button:focus-visible { outline: 3px solid var(--accent); outline-offset: 2px; }
+.row { display: grid; gap: 16px; grid-template-columns: 1fr 1fr; }
+.check { display: flex; align-items: center; gap: 10px; }
+.check input { width: 20px; height: 20px; }
+.colors { display: flex; gap: 16px; flex-wrap: wrap; }
+.colors label { grid-auto-flow: column; align-items: center; justify-content: start; }
+input[type=color] { width: 52px; height: 40px; padding: 0; border: 1.5px solid var(--rule); border-radius: 6px; background: #fff; }
+.looks { display: grid; gap: 10px; grid-template-columns: 1fr 1fr; }
+.looks label { display: grid; gap: 8px; padding: 10px; border: 2px solid var(--rule); border-radius: 6px; cursor: pointer; font-weight: 600; }
+.looks label:has(input:checked) { border-color: var(--ink); background: var(--wash); }
+.looks input { position: absolute; opacity: 0; }
+.looks label:has(input:focus-visible) { outline: 3px solid var(--accent); outline-offset: 2px; }
+.swatch { display: flex; height: 34px; border-radius: 4px; overflow: hidden; }
+.swatch i { flex: 1; }
+.looks small { font-weight: 400; color: var(--soft); }
+select { width: 100%; min-height: 48px; padding: 10px 12px; font: inherit; border: 1.5px solid var(--rule); border-radius: 6px; background: #fff; color: var(--ink); }
+canvas { width: 100%; height: auto; border-radius: 6px; border: 1px solid var(--rule); }
+.secondary { background: transparent; color: var(--ink); box-shadow: inset 0 0 0 2px var(--ink); }
+.side { display: grid; gap: 20px; align-content: start; }
+.panel { background: var(--paper); border: 1px solid var(--rule); border-radius: 6px; padding: 20px; display: grid; gap: 12px; }
+.panel h2 { margin: 0; font-size: 1.15rem; }
+.preview { border-radius: 6px; padding: 22px 20px; color: #fff; display: grid; gap: 12px; }
+.preview .name { font-weight: 800; padding-bottom: 12px; border-bottom: 1px solid rgba(255,255,255,.2); overflow-wrap: anywhere; }
+.preview .kicker { font: 500 0.72rem/1.4 ui-monospace, Menlo, monospace; letter-spacing: .09em; text-transform: uppercase; opacity: .75; }
+.preview .head { font-size: 1.5rem; font-weight: 800; line-height: 1.1; }
+.preview .pv-btn { display: inline-block; padding: 12px 18px; border-radius: 6px; font-weight: 700; justify-self: start; }
+.preview .price { background: #fff; color: var(--ink); border-radius: 3px; padding: 14px; display: flex; justify-content: space-between; font-family: ui-monospace, Menlo, monospace; }
+pre { margin: 0; background: var(--ink); color: #dbe4f3; border-radius: 6px; padding: 14px; font-size: 0.82rem; max-height: 260px; overflow: auto; white-space: pre-wrap; overflow-wrap: anywhere; }
+button { min-height: 52px; padding: 0 22px; border: 0; border-radius: 6px; background: var(--accent); color: #fff; font: inherit; font-weight: 700; cursor: pointer; }
+ol { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; color: var(--soft); }
+.note { color: var(--soft); font-size: 0.92rem; margin: 0; }
+.warn { color: #9a5b00; font-weight: 600; }
+.next { border-top: 3px solid var(--accent); }
+.next ul { margin: 0; padding-left: 1.2em; display: grid; gap: 8px; color: var(--soft); }
+.next a.go { display: inline-flex; align-items: center; justify-content: center; min-height: 52px; padding: 0 22px; border-radius: 6px; background: var(--ink); color: #fff; font-weight: 700; text-decoration: none; }
+@media (min-width: 900px) { .grid { grid-template-columns: 1.1fr 0.9fr; } .side { position: sticky; top: 20px; } }
+@media (max-width: 480px) { .row { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<header><div class="wrap">
+  <h1>Website setup wizard</h1>
+  <p>Answer these questions about your business. Your settings build themselves as you type. Copy them into your site at the end and every page updates.</p>
+</div></header>
+
+<div class="wrap grid">
+<form id="f" autocomplete="on">
+  <fieldset><legend>1. Your business</legend>
+    <label>Business name <input type="text" name="businessName" autocomplete="organization" required></label>
+    <label>Your name <small>Optional. Shown on your About page.</small><input type="text" name="ownerName" autocomplete="name"></label>
+    <div class="row">
+      <label>City <input type="text" name="city" autocomplete="address-level2" required></label>
+      <label>State <small>Two letters</small><input type="text" name="state" maxlength="2" autocomplete="address-level1" required></label>
+    </div>
+    <label>Area you serve <small>For example: Tulsa and Green Country</small><input type="text" name="serviceArea"></label>
+  </fieldset>
+
+  <fieldset><legend>2. How customers reach you</legend>
+    <div class="row">
+      <label>Phone <input type="tel" name="phone" autocomplete="tel" inputmode="tel"></label>
+      <label>Email <input type="email" name="email" autocomplete="email" inputmode="email" spellcheck="false"></label>
+    </div>
+    <label>Hours <input type="text" name="hours" value="Mon to Fri, 9am to 6pm. Weekends by appointment."></label>
+    <label>Street address <small>Optional. Leave empty if customers don't come to you.</small><input type="text" name="streetAddress" autocomplete="street-address"></label>
+    <label>ZIP code <small>Optional</small><input type="text" name="zip" autocomplete="postal-code" inputmode="numeric"></label>
+  </fieldset>
+
+  <fieldset><legend>3. Orders and prices</legend>
+    <label>Order page link <small>From your partner account. Leave empty and the buttons send people to your Contact page.</small><input type="url" name="orderLink" placeholder="https://" inputmode="url" spellcheck="false"></label>
+    <div class="row">
+      <label>First document ($) <input type="number" name="priceFirst" value="195" min="0" inputmode="numeric"></label>
+      <label>Each additional ($) <input type="number" name="priceAdditional" value="145" min="0" inputmode="numeric"></label>
+    </div>
+    <label class="check"><input type="checkbox" name="showTranslation" checked> I offer translation</label>
+    <div id="translation-fields" style="display:grid;gap:16px">
+      <label>Translation order link <small>Optional. Empty uses your order page link.</small><input type="url" name="translationLink" placeholder="https://" inputmode="url" spellcheck="false"></label>
+      <label>Translation price per document ($) <small>Leave at 0 to show it as quoted.</small><input type="number" name="priceTranslation" value="0" min="0" inputmode="numeric"></label>
+      <label>Languages <small>Optional. For example: Spanish, Italian and Portuguese</small><input type="text" name="translationLanguages"></label>
+    </div>
+    <label>How long orders take <small>Optional. For example: Most orders take about three weeks.</small><input type="text" name="turnaround"></label>
+  </fieldset>
+
+  <fieldset><legend>4. Your story</legend>
+    <label>About you <small>A few sentences in your own words: how long you've been doing this, who you help, why. Leave a blank line between paragraphs.</small><textarea name="aboutStory"></textarea></label>
+    <label>Credentials <small>One per line. Only list ones that are true today. For example: Commissioned Oklahoma notary</small><textarea name="credentials"></textarea></label>
+  </fieldset>
+
+  <fieldset><legend>5. Your look</legend>
+    <div class="looks" role="radiogroup" aria-label="Choose a look">
+      <label><input type="radio" name="look" value="evergreen" checked><span class="swatch"><i style="background:#101d33"></i><i style="background:#0a7d55"></i></span>Evergreen <small>Modern, navy and green</small></label>
+      <label><input type="radio" name="look" value="harbor"><span class="swatch"><i style="background:#0f2942"></i><i style="background:#1d5fd1"></i></span>Harbor <small>Modern, navy and blue</small></label>
+      <label><input type="radio" name="look" value="heritage"><span class="swatch"><i style="background:#2a1f1a"></i><i style="background:#9a3b1f"></i></span>Heritage <small>Classic, brown and rust</small></label>
+      <label><input type="radio" name="look" value="plum"><span class="swatch"><i style="background:#2b1638"></i><i style="background:#7a2e8f"></i></span>Plum <small>Elegant, plum and violet</small></label>
+      <label><input type="radio" name="look" value="coast"><span class="swatch"><i style="background:#12343b"></i><i style="background:#0f766e"></i></span>Coast <small>Friendly, deep teal</small></label>
+    </div>
+    <label>Lettering <select name="fontStyle">
+      <option value="">Use the look's lettering</option>
+      <option value="modern">Modern</option><option value="classic">Classic</option>
+      <option value="friendly">Friendly</option><option value="editorial">Elegant</option>
+    </select></label>
+    <label class="check"><input type="checkbox" name="customColors"> Use my own brand colors instead</label>
+    <div class="colors" id="custom-colors" style="display:none">
+      <label><input type="color" name="accentColor" value="#0a7d55"> Buttons</label>
+      <label><input type="color" name="darkColor" value="#101d33"> Dark background</label>
+    </div>
+    <p class="note warn" id="contrast" hidden>That button color is light, so white button text will be hard to read. Try a darker shade.</p>
+    <label>Your own headline <small>Optional. Leave empty to use ours.</small><input type="text" name="headline" maxlength="90"></label>
+    <label>Line under the headline <small>Optional</small><textarea name="subheadline" style="min-height:70px" maxlength="260"></textarea></label>
+  </fieldset>
+
+  <fieldset><legend>6. After your site is live (come back for these)</legend>
+    <label>Your website address <small>Only if you connect your own domain. For example: https://www.yourbusiness.com</small><input type="url" name="siteUrl" placeholder="https://" inputmode="url" spellcheck="false"></label>
+    <label>Google Search Console code <small>Search Console gives you an "HTML tag". Paste the whole tag or just the code inside content="...".</small><input type="text" name="googleSiteVerification" spellcheck="false"></label>
+    <label>Google Business Profile link <small>Optional</small><input type="url" name="googleBusinessLink" placeholder="https://" inputmode="url" spellcheck="false"></label>
+  </fieldset>
+</form>
+
+<div class="side">
+  <div class="panel">
+    <h2>Preview</h2>
+    <div class="preview" id="pv">
+      <div class="name" id="pv-name">Your Business Name</div>
+      <div class="kicker" id="pv-kicker">Apostille and translation service in Your City, ST</div>
+      <div class="head" id="pv-head">FBI background check apostille and translation, handled for you</div>
+      <span class="pv-btn" id="pv-btn">Start My Order</span>
+      <div class="price"><span>First document</span><span id="pv-price">$195</span></div>
+    </div>
+    <p class="note">This shows the top of your home page. Your real site has eleven pages.</p>
+  </div>
+  <div class="panel">
+    <h2>Your images</h2>
+    <p class="note">Each one is optional. Upload it into the <strong>assets</strong> folder of your site on GitHub (Add file, then Upload files) with exactly this name, and your site picks it up by itself.</p>
+    <ol>
+      <li><strong>logo.png</strong>: your logo. It sits on the dark background, so use a light or white version.</li>
+      <li><strong>photo.jpg</strong>: a photo of you. It appears on your Home and About pages.</li>
+      <li><strong>share.png</strong>: the picture people see when your link is texted or posted. Make one here:</li>
+    </ol>
+    <canvas id="share" width="1200" height="630" aria-label="Preview of your share image"></canvas>
+    <button type="button" class="secondary" id="save-share">Save My Share Image</button>
+    <p class="note" id="share-note" role="status" aria-live="polite"></p>
+  </div>
+  <div class="panel">
+    <h2>Your settings</h2>
+    <pre id="out" tabindex="0" aria-label="Your settings"></pre>
+    <button type="button" id="copy">Copy My Settings</button>
+    <p class="note" id="copied" role="status" aria-live="polite"></p>
+    <ol>
+      <li>Open your site's copy on GitHub and tap the file <strong>site.config.json</strong>.</li>
+      <li>Tap the pencil, select everything in the file and delete it.</li>
+      <li>Paste, then tap <strong>Commit changes</strong>.</li>
+      <li>Your live site rebuilds itself in about a minute.</li>
+    </ol>
+    <p class="note">Your answers are saved in this browser only, so you can come back and change them. Nothing is sent anywhere.</p>
+  </div>
+  <!-- WHAT TO DO NEXT. To change where the button goes, edit the link below. -->
+  <div class="panel next">
+    <h2>Your site is live. What next?</h2>
+    <p class="note">A website gets you ready to be found. These are what get you found and paid.</p>
+    <ul>
+      <li><strong>Get on Google.</strong> Add your site to Search Console and set up your Google Business Profile. The steps are in your site's README.</li>
+      <li><strong>Add country guides.</strong> Pages like "FBI apostille for Spain" are what people and AI assistants search for.</li>
+      <li><strong>Add the rest of the PANTS method.</strong> Your site covers Apostilles, Translations and Shipping. Prints and Notary work come next.</li>
+      <li><strong>Build your own HQ.</strong> One place to run your orders, numbers and follow-ups with AI.</li>
+    </ul>
+    <a class="go" id="next-link" href="https://snyderjean.com/">See How in Global Document Specialist</a>
+  </div>
+</div>
+</div>
+
+<script>
+(function () {
+  var f = document.getElementById("f"), out = document.getElementById("out");
+  var KEY = "site-setup-wizard-v1";
+  var el = function (n) { return f.elements[n]; };
+  var val = function (n) { return el(n).value.trim(); };
+  var num = function (n) { var v = Math.round(Number(el(n).value)); return isFinite(v) && v > 0 ? v : 0; };
+  var link = function (n) { var v = val(n); return /^https?:\/\//i.test(v) ? v : ""; };
+  var id = function (i) { return document.getElementById(i); };
+
+  try {
+    var saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+    Object.keys(saved).forEach(function (k) {
+      if (!el(k)) return;
+      if (k === "look") { var r = f.querySelector('[name=look][value="' + saved[k] + '"]'); if (r) r.checked = true; }
+      else if (el(k).type === "checkbox") el(k).checked = !!saved[k]; else el(k).value = saved[k];
+    });
+  } catch (e) {}
+
+  function settings() {
+    var verify = val("googleSiteVerification");
+    var m = /content=["']([^"']+)["']/.exec(verify);
+    if (m) verify = m[1];
+    return {
+      businessName: val("businessName") || "Your Business Name",
+      ownerName: val("ownerName"),
+      city: val("city") || "Your City",
+      state: val("state").toUpperCase(),
+      serviceArea: val("serviceArea") || ((val("city") || "Your City") + " and nearby"),
+      phone: val("phone"), email: val("email"), hours: val("hours"),
+      streetAddress: val("streetAddress"), zip: val("zip"),
+      siteUrl: link("siteUrl"), googleSiteVerification: verify, googleBusinessLink: link("googleBusinessLink"),
+      orderLink: link("orderLink"), translationLink: link("translationLink"),
+      priceFirst: num("priceFirst"), priceAdditional: num("priceAdditional"),
+      priceNote: "Each person's FBI report counts as one document.",
+      showTranslation: el("showTranslation").checked,
+      priceTranslation: num("priceTranslation"), translationLanguages: val("translationLanguages"),
+      turnaround: val("turnaround"), replyTime: "within one business day",
+      noReportText: "Call or email us and we'll point you to fingerprinting for your FBI report.",
+      aboutStory: val("aboutStory"),
+      credentials: val("credentials").split("\n").map(function (s) { return s.trim(); }).filter(Boolean),
+      reviews: [],
+      look: f.elements.look.value || "evergreen", fontStyle: el("fontStyle").value,
+      accentColor: el("customColors").checked ? el("accentColor").value : "",
+      darkColor: el("customColors").checked ? el("darkColor").value : "",
+      headline: val("headline"), subheadline: val("subheadline")
+    };
+  }
+  function luminance(hex) {
+    var c = [1, 3, 5].map(function (i) { var v = parseInt(hex.substr(i, 2), 16) / 255; return v <= 0.03928 ? v / 12.92 : Math.pow((v + 0.055) / 1.055, 2.4); });
+    return 0.2126 * c[0] + 0.7152 * c[1] + 0.0722 * c[2];
+  }
+  var LOOKS = { evergreen: ["#101d33", "#0a7d55", "modern"], harbor: ["#0f2942", "#1d5fd1", "modern"], heritage: ["#2a1f1a", "#9a3b1f", "classic"],
+                plum: ["#2b1638", "#7a2e8f", "editorial"], coast: ["#12343b", "#0f766e", "friendly"] };
+  var FONTS = { modern: "Archivo", classic: "Fraunces", friendly: "Poppins", editorial: "Playfair Display" };
+  function drawShare(s, dark, accent, face) {
+    var c = id("share"), x = c.getContext("2d");
+    x.fillStyle = dark; x.fillRect(0, 0, 1200, 630);
+    x.fillStyle = accent; x.fillRect(0, 610, 1200, 20);
+    x.fillStyle = "#ffffff"; x.textBaseline = "top";
+    var size = 84, words = s.businessName.split(/\s+/), lines;
+    do {
+      x.font = "800 " + size + "px '" + face + "', Arial, sans-serif"; lines = [""];
+      words.forEach(function (w) {
+        var tryLine = (lines[lines.length - 1] + " " + w).trim();
+        if (x.measureText(tryLine).width > 1040 && lines[lines.length - 1]) lines.push(w); else lines[lines.length - 1] = tryLine;
+      });
+      size -= 6;
+    } while ((lines.length > 3 || lines.some(function (l) { return x.measureText(l).width > 1040; })) && size > 30);
+    size += 6;
+    var y = 110;
+    lines.forEach(function (l) { x.fillText(l, 80, y); y += size * 1.12; });
+    x.font = "600 38px system-ui, Arial, sans-serif"; x.globalAlpha = 0.85;
+    x.fillText("FBI background check apostille" + (s.showTranslation ? " and translation" : ""), 80, y + 26);
+    x.fillText([s.city, s.state].filter(Boolean).join(", "), 80, y + 78); x.globalAlpha = 1;
+    if (s.phone) { x.font = "700 44px system-ui, Arial, sans-serif"; x.fillText(s.phone, 80, 520); }
+  }
+  function update() {
+    var s = settings(), t = s.showTranslation ? " and translation" : "";
+    var base = LOOKS[s.look] || LOOKS.evergreen;
+    var dark = s.darkColor || base[0], accent = s.accentColor || base[1], face = FONTS[s.fontStyle || base[2]];
+    id("custom-colors").style.display = el("customColors").checked ? "flex" : "none";
+    out.textContent = JSON.stringify(s, null, 2);
+    id("translation-fields").style.display = s.showTranslation ? "grid" : "none";
+    id("pv").style.background = dark;
+    id("pv-btn").style.background = accent;
+    id("pv-head").style.fontFamily = id("pv-name").style.fontFamily = "'" + face + "', Georgia, Arial, sans-serif";
+    id("pv-name").textContent = s.businessName;
+    id("pv-kicker").textContent = "Apostille" + t + " service in " + [s.city, s.state].filter(Boolean).join(", ");
+    id("pv-head").textContent = s.headline || ("FBI background check apostille" + t + ", handled for you");
+    id("pv-price").textContent = "$" + s.priceFirst.toLocaleString("en-US");
+    id("contrast").hidden = 1.05 / (luminance(accent) + 0.05) >= 4.5;
+    drawShare(s, dark, accent, face);
+    if (document.fonts && document.fonts.load) document.fonts.load("800 40px '" + face + "'").then(function () { drawShare(s, dark, accent, face); }, function () {});
+    try {
+      var store = {};
+      Array.prototype.forEach.call(f.elements, function (e) { if (!e.name || (e.type === "radio" && !e.checked)) return; store[e.name] = e.type === "checkbox" ? e.checked : e.value; });
+      localStorage.setItem(KEY, JSON.stringify(store));
+    } catch (e) {}
+  }
+  f.addEventListener("input", update);
+  f.addEventListener("change", update);
+  f.addEventListener("submit", function (e) { e.preventDefault(); });
+  id("copy").addEventListener("click", function () {
+    var text = out.textContent, done = function (ok) {
+      id("copied").textContent = ok ? "Copied. Now paste it into site.config.json." : "Couldn't copy automatically. Press and hold the settings box, choose Select All, then Copy.";
+    };
+    if (navigator.clipboard && navigator.clipboard.writeText) navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(false); });
+    else done(false);
+  });
+  id("save-share").addEventListener("click", function () {
+    try {
+      id("share").toBlob(function (blob) {
+        var a = document.createElement("a"); a.href = URL.createObjectURL(blob); a.download = "share.png";
+        document.body.appendChild(a); a.click(); a.remove();
+        id("share-note").textContent = "Saved as share.png. If nothing downloaded, press and hold the picture and choose Save Image.";
+      }, "image/png");
+    } catch (e) { id("share-note").textContent = "Press and hold the picture and choose Save Image, then name it share.png."; }
+  });
+  if (document.fonts && document.fonts.ready) document.fonts.ready.then(update);
+  update();
+})();
+</script>
+</body>
+</html>

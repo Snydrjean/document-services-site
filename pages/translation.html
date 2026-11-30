@@ -1,0 +1,44 @@
+<!-- ===== PAGE HEADING ===== -->
+<div class="band">
+  <div class="wrap page-head">
+    <p class="crumbs"><a href="/">Home</a> / {{crumb}}</p>
+    <h1>Translation for your FBI background check</h1>
+    <p class="lede">Many countries want your FBI report and its apostille in their official language. {{businessName}} handles the translation so both arrive ready to use.</p>
+  </div>
+</div>
+
+<section>
+  <div class="wrap split">
+    <div class="stack">
+      <h2>How translation works</h2>
+      <p class="prose">You can add translation to an apostille order, or send an apostille you already have. The report and the apostille are translated together so the two match.</p>
+      <p class="prose">Some authorities only accept a certain kind of translator, such as one sworn or registered in that country. Check what yours requires before you order, and tell us.</p>
+      <p><a class="btn btn-outline" href="{{translationHref}}">Order a Translation</a></p>
+    </div>
+    <ul class="plain-list" aria-label="Translation details">
+      <li>Your FBI report and apostille, translated together</li>
+      <li>{{#if translationLanguages}}{{translationLanguages}}{{else}}Tell us the language your destination requires{{/if}}</li>
+      <li>Price: {{priceTranslation}}</li>
+      <li>Already have your apostille? Send it and we'll translate it</li>
+    </ul>
+  </div>
+</section>
+
+<section class="tinted">
+  <div class="wrap reading">
+    <h2>Do you need one?</h2>
+    <p>It depends on the country and on the office asking for your documents. The safest step is to ask them two questions: do they need a translation, and does it have to come from a particular kind of translator?</p>
+    <p>If they say any certified translation is fine, we can take care of it. If they require a translator registered in their own country, tell us before you order so you don't pay for a translation they won't accept.</p>
+  </div>
+</section>
+
+<!-- ===== CLOSING ===== -->
+<section class="closing">
+  <div class="wrap">
+    <div class="stack">
+      <h2>Ready when you are</h2>
+      <p>{{#if hasOrderLink}}Ordering takes a few minutes. You'll give your details, send your report and pick your shipping in one place.{{else}}Tell us which country your report is for and how many people need one. We reply {{replyTime}}.{{/if}}</p>
+    </div>
+    <a class="btn" href="{{orderHref}}">Start My Order</a>
+  </div>
+</section>
